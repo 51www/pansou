@@ -25,6 +25,9 @@ func SetupRouter(searchService *service.SearchService) *gin.Engine {
 	r.Use(util.GzipMiddleware()) // 添加压缩中间件
 	r.Use(AuthMiddleware())      // 添加认证中间件
 
+	// 首页：提供轻量的 Web 搜索界面，API 仍保持原有路径
+	r.StaticFile("/", "./web/index.html")
+
 	// 定义API路由组
 	api := r.Group("/api")
 	{
